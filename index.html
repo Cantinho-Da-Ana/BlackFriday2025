@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo Black Friday 2025 | Cantinho da Ana</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #121212;
+            --bg-card: #1E1E1E;
+            --accent-gold: #D4AF37;
+            --text-light: #F5F5F5;
+            --text-muted: #888888;
+            --price-alert: #E53935;
+            --card-border: #333333;
+            --whatsapp-green: #25D366;
+            --header-height: 200px;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-light);
+            margin: 0;
+            padding: 0;
+            padding-top: var(--header-height);
+            overflow-x: hidden;
+        }
+
+        /* Header Fixo */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            background: #1a1a1a;
+            padding: 20px 20px;
+            text-align: center;
+            border-bottom: 1px solid #333;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.8);
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5em;
+            color: var(--accent-gold);
+            margin: 0;
+            letter-spacing: 2px;
+            line-height: 1.1;
+        }
+
+        h1 span {
+            display: block;
+            font-size: 0.4em;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-light);
+            font-weight: 300;
+            letter-spacing: 5px;
+            margin-top: 5px;
+            text-transform: uppercase;
+        }
+
+        /* Barra de Pesquisa */
+        .search-container {
+            margin: 20px auto 0;
+            width: 100%;
+            max-width: 600px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 20px;
+            background-color: #252525;
+            border: 1px solid var(--accent-gold);
+            border-radius: 30px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            box-sizing: border-box;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .search-input:focus {
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Grid de Produtos */
+        .catalog-container {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        /* Card Design */
+        .product-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            padding: 25px;
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 220px;
+            border-left: 3px solid transparent;
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+            
+            /* Ajuste CRUCIAL para o link âncora não ficar escondido no header */
+            scroll-margin-top: 220px; 
+        }
+
+        /* Efeito de destaque quando o produto é selecionado via link */
+        .product-card:target {
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+            animation: highlight 2s ease;
+        }
+
+        @keyframes highlight {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border-color: #444;
+            border-left: 3px solid var(--accent-gold);
+        }
+
+        .discount-pill {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: rgba(212, 175, 55, 0.15);
+            color: var(--accent-gold);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.75em;
+            font-weight: 700;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .product-code {
+            font-size: 0.75em;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .product-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1em;
+            line-height: 1.4;
+            margin-bottom: 20px;
+            color: var(--text-light);
+            font-weight: 400;
+            padding-right: 40px;
+            margin-top: 0;
+        }
+
+        .price-wrapper {
+            margin-top: auto;
+            border-top: 1px solid #333;
+            padding-top: 15px;
+            margin-bottom: 15px;
+        }
+
+        .old-price {
+            font-size: 0.9em;
+            color: var(--text-muted);
+            text-decoration: line-through;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .new-price-label {
+            font-size: 0.7em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-gold);
+            display: inline-block;
+            margin-right: 5px;
+        }
+
+        .new-price {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--text-light);
+            letter-spacing: -0.5px;
+        }
+
+        .cta-button {
+            background-color: transparent;
+            border: 1px solid var(--whatsapp-green);
+            color: var(--whatsapp-green);
+            text-align: center;
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .product-card:hover .cta-button {
+            background-color: var(--whatsapp-green);
+            color: #fff;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 50px;
+            color: #555;
+            font-size: 0.9em;
+            border-top: 1px solid #222;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 600px) {
+            :root { --header-height: 190px; }
+            h1 { font-size: 1.8em; }
+            header { padding: 15px; }
+            .catalog-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Cantinho da Ana<span>Black Friday 2025</span></h1>
+        
+        <div class="search-container">
+            <input type="text" id="searchInput" class="search-input" placeholder="Buscar por nome ou código...">
+        </div>
+    </header>
+
+    <main id="catalog" class="catalog-container">
+        </main>
+
+    <footer>
+        <p>&copy; 2025 Cantinho da Ana. Ofertas válidas enquanto durarem os estoques.</p>
+    </footer>
+
+    <script>
+        // ==========================================
+        // CONFIGURAÇÃO DO WHATSAPP - EDITE AQUI
+        // ==========================================
+        const whatsappNumber = "5517997092862"; 
+        // ==========================================
+
+        const products = [
+            { code: 1, desc: "RELOGIO INFANTIL PERSONAGENS", old: 18, new: 12 },
+            { code: 14, desc: "CABO DE DADOS E CARREGANTO 3 IN 1", old: 32, new: 20 },
+            { code: 23, desc: "CACTO FALANTE", old: 39.9, new: 29.9 },
+            { code: 25, desc: "CHOCALHO BABY STAR", old: 19.9, new: 15 },
+            { code: 61, desc: "UNICORNIO LANÇA BOLHA", old: 65, new: 39.9 },
+            { code: 86, desc: "BONECA CHEIRINHO CACAU", old: 66, new: 45.9 },
+            { code: 87, desc: "BONECA CHEIRINHO UVA", old: 66, new: 45.9 },
+            { code: 93, desc: "BONECA MASHA E O URSO", old: 82, new: 57.9 },
+            { code: 95, desc: "BONECA SEREIA", old: 32, new: 21.9 },
+            { code: 99, desc: "CESTINHA LEVA PAPINHA", old: 49.9, new: 39.9 },
+            { code: 101, desc: "JOGO DE ARGOLAS", old: 43, new: 29.9 },
+            { code: 103, desc: "BRINQUEDO MAMÃE BEBE", old: 53, new: 39.9 },
+            { code: 113, desc: "BRINQUEDOS KIT INTRUMENTOS MUSICAIS", old: 19.9, new: 12 },
+            { code: 118, desc: "GUITARRA ROCK MENINO", old: 29.9, new: 15 },
+            { code: 119, desc: "GUITARRA ROCK MENINA", old: 29.9, new: 15 },
+            { code: 120, desc: "PULA CORDA", old: 18, new: 12 },
+            { code: 130, desc: "FERRO PASSAR", old: 21, new: 15 },
+            { code: 135, desc: "KIT BATMAN - MASCARA E CAPA", old: 62, new: 39.9 },
+            { code: 139, desc: "KIT DENTISTA", old: 45, new: 39.9 },
+            { code: 168, desc: "TRIPÉ PARA CELULAR", old: 39.9, new: 28 },
+            { code: 178, desc: "BARALHO COPAG 139", old: 16, new: 12 },
+            { code: 183, desc: "BATERIA CONTROLE XBOX ONE", old: 40, new: 27.9 },
+            { code: 193, desc: "ANTENA CORTA PIPA", old: 40, new: 28 },
+            { code: 196, desc: "ABAJUR NOTURNO INFANTIL CRS-4340", old: 15, new: 10 },
+            { code: 197, desc: "ABAJUR NOTURNO INFANTIL CRS-1439", old: 15, new: 10 },
+            { code: 208, desc: "SMART WATCH ULTRA 7 IN 1 STRAP", old: 159.9, new: 100 },
+            { code: 221, desc: "CAMISA PALMEIRAS", old: 35, new: 29.9 },
+            { code: 222, desc: "CAMISA CORINTHIANS", old: 35, new: 29.9 },
+            { code: 223, desc: "CAMISA SAO PAULO", old: 35, new: 29.9 },
+            { code: 224, desc: "CAMISA FLAMENGO", old: 35, new: 29.9 },
+            { code: 225, desc: "CAMISA SANTOS", old: 35, new: 29.9 },
+            { code: 226, desc: "CONJUNTO INFANTIL PALMEIRAS", old: 35, new: 29.9 },
+            { code: 227, desc: "CONJUNTO INFANTIL CORINTHIANS", old: 35, new: 29.9 },
+            { code: 228, desc: "CONJUNTO INFANTIL SAO PAULO", old: 35, new: 29.9 },
+            { code: 229, desc: "CONJUNTO INFANTIL FLAMENGO", old: 35, new: 29.9 },
+            { code: 237, desc: "MOCHILA INFANTIL BARABARA", old: 79.9, new: 59.9 },
+            { code: 252, desc: "CONDICIONADOR NATURA PLANT HIDRATACAO REPARADORA", old: 33.9, new: 19.9 },
+            { code: 259, desc: "EGEO CHOC", old: 154.9, new: 139.9 },
+            { code: 260, desc: "PERFUME PORTINARI", old: 179.9, new: 164.9 },
+            { code: 264, desc: "ESPUMA DE BARBEAR MALBEC CLUB", old: 59.9, new: 35.9 },
+            { code: 268, desc: "REFIL HIDRATANTE PESSEGURA 400ML", old: 57.9, new: 49.9 },
+            { code: 269, desc: "REFIL HIDRATANTE DELEITE 400ML", old: 57.9, new: 49.9 },
+            { code: 271, desc: "REFIL HIDRATANTE LILY TRADICIONAL", old: 99.9, new: 79.9 },
+            { code: 272, desc: "BODY SPLASH LILY TRADICIONAL", old: 119.9, new: 109.9 },
+            { code: 274, desc: "COFFEE SENSE MASCULINO", old: 209.9, new: 159.9 },
+            { code: 283, desc: "MALBEC TRADICIONAL", old: 209.9, new: 169.9 },
+            { code: 288, desc: "HIDRATANTE CORPORAL O.U.I MADELEINE 862 400ML", old: 109.9, new: 79.9 },
+            { code: 289, desc: "HIDRATANTE CORPORAL O.U.I MADELEINE 862 200G", old: 139, new: 89.9 },
+            { code: 299, desc: "ESFOLIANTE CORPORAL COCO BOTICARIO", old: 44.9, new: 28.9 },
+            { code: 301, desc: "HIDRATANTE CORPORAL BANANA 400ML", old: 72.9, new: 41.9 },
+            { code: 307, desc: "EGEO RED", old: 154.9, new: 129.9 },
+            { code: 308, desc: "EGEO BLUE", old: 154.9, new: 129.9 },
+            { code: 309, desc: "EGEO VANILLA VIBE", old: 154.9, new: 129.9 },
+            { code: 310, desc: "EGEO ORIGINAL", old: 154.9, new: 129.9 },
+            { code: 314, desc: "REFIL HIDRATANTE LILY LUMIÉRE", old: 94.9, new: 79.9 },
+            { code: 316, desc: "REFIL HIDRATANTE ELYSÉE TRADICIONAL", old: 99.9, new: 79.9 },
+            { code: 334, desc: "MALBEC GOLD", old: 239.9, new: 219.9 },
+            { code: 336, desc: "HIDRATANTE CORPORAL ELYSEE TRADICIONAL", old: 139.9, new: 118 },
+            { code: 341, desc: "COFFEE DUO MASCULINO", old: 209.9, new: 154.9 },
+            { code: 344, desc: "SOPHIE COLONIA CANDY", old: 109.9, new: 89.9 },
+            { code: 345, desc: "SOPHIE COLONIA HELLO", old: 109.9, new: 89.9 },
+            { code: 350, desc: "HIDRATANTE CORPORAL ORQUIDEA NOIRE 400ML", old: 86.9, new: 69.9 },
+            { code: 356, desc: "KIT DE PINCEIS SOPHIE", old: 36.899, new: 25 },
+            { code: 360, desc: "GLAMOUR TRADICIONAL", old: 169.9, new: 129.9 },
+            { code: 363, desc: "COFFEE SEDUCTION FEMININO", old: 209.9, new: 169.9 },
+            { code: 375, desc: "BATOM SOPHIE ROSA PINK", old: 23.9, new: 20 },
+            { code: 376, desc: "BATOM SOPHIE LILAS ENCANTO", old: 23.9, new: 20 },
+            { code: 521, desc: "SUPER PÁ", old: 19.9, new: 12 },
+            { code: 524, desc: "RAQUETE DE BADMINTON", old: 63, new: 39.9 },
+            { code: 534, desc: "MICROFONE MUSICAL MENINO", old: 25, new: 19.9 },
+            { code: 535, desc: "MICROFONE MUSICAL MENINA", old: 25, new: 19.9 },
+            { code: 542, desc: "COPO STANLEY TIMES", old: 49.9, new: 32 },
+            { code: 543, desc: "COPO STANLEY", old: 35, new: 25 },
+            { code: 559, desc: "SHAMPOO 2EM1 BABY AVON 700ML", old: 49.9, new: 39.9 },
+            { code: 568, desc: "SHAMPOO 2EM1 BABY AVON 200ML", old: 25, new: 19.9 },
+            { code: 569, desc: "HIDRATANTE BABY AVON 200ML", old: 26, new: 19.9 },
+            { code: 570, desc: "PERFUME PRINCESA SOFIA AVON 70ML", old: 17, new: 12 },
+            { code: 584, desc: "KIT PINCEL SEREIA", old: 10, new: 8 },
+            { code: 603, desc: "GLOSS CRYSTAL NINA SECRETS COR JASPE", old: 49.9, new: 41.9 },
+            { code: 608, desc: "BATOM INFANTIL LHAMA", old: 10, new: 6 },
+            { code: 609, desc: "BASE ADVERSA COR 050", old: 25.2, new: 18 },
+            { code: 610, desc: "BASE ADVERSA COR 100", old: 28, new: 18 },
+            { code: 612, desc: "BASE ADVERSA COR 200", old: 28, new: 18 },
+            { code: 630, desc: "COPO TERMICO COM CAIXA DE SOM", old: 69.9, new: 39.9 },
+            { code: 632, desc: "LIP BALM MILK SP COLORS", old: 15, new: 8 },
+            { code: 635, desc: "LIP BALM MILK LUA E NEVE", old: 15, new: 8 },
+            { code: 643, desc: "GEL DE LIMPEZA FACIAL GELATO BEAUTY FENZZA", old: 10, new: 9 },
+            { code: 655, desc: "SABONETE DEMAQUILANTE DERMACHEM", old: 14, new: 10 },
+            { code: 661, desc: "ATIVADOR DE LIMPEZA FACIAL ADSTRINGENTE DERMACHEM", old: 18, new: 12 },
+            { code: 662, desc: "ATIVADOR DE LIMPEZA FACIAL HIDRATANTE DERMACHEM", old: 18, new: 12 },
+            { code: 705, desc: "APONTADOR PARA MAQUIAGEM MACRILAN", old: 5, new: 2.5 },
+            { code: 743, desc: "CREME PARA ASSADURA MAMAE BEBE", old: 39.9, new: 29.9 },
+            { code: 750, desc: "GARRAFA ALCE INFANTIL", old: 19.9, new: 15 },
+            { code: 751, desc: "GARRAFA INFANTIL ASTRONAUTA RP", old: 19.9, new: 15 },
+            { code: 790, desc: "MOCHILA INFANTIL BARABARA 3D", old: 79.9, new: 69.9 },
+            { code: 828, desc: "BRINCO GRANDE", old: 30, new: 19.9 },
+            { code: 830, desc: "BRINCO ARGOLA MEDIA", old: 15, new: 10 },
+            { code: 831, desc: "BRINCO ARGOLA PEQUENA", old: 15, new: 10 },
+            { code: 833, desc: "BRINCO DE CORACAO GRANDE", old: 35, new: 22 },
+            { code: 834, desc: "BRINCO BORBOLETA COM EAR CUFF", old: 50, new: 29.9 },
+            { code: 826, desc: "BRINCO ARGOLA GRANDE", old: 15, new: 10 },
+            { code: 823, desc: "CORRENTE DOURADA FINA", old: 29.9, new: 19.9 },
+            { code: 821, desc: "CORRENTE BANHO OURO", old: 39.9, new: 29.9 },
+            { code: 820, desc: "BRINCO ARGOLA COM STRASS", old: 32.5, new: 22 },
+            { code: 837, desc: "CORRENTE BANHO CRISTAL TRANÇADA", old: 52, new: 35 },
+            { code: 839, desc: "BOLSINHA LOL", old: 30, new: 19.9 },
+            { code: 842, desc: "BRINCO BORBOLETA", old: 15, new: 10 },
+            { code: 849, desc: "TIARA LAÇO COM LUZ", old: 15, new: 10 },
+            { code: 850, desc: "TIARA INFANTIL COM MIÇANGA", old: 8, new: 6 },
+            { code: 878, desc: "PERFUME CELEBRE AGORA MASCULINO", old: 109.9, new: 94.9 },
+            { code: 879, desc: "COPO TERMICO BARRIGUDINHO", old: 35, new: 25 },
+            { code: 885, desc: "COFFEE WOMAN DUO", old: 209.9, new: 169.9 },
+            { code: 949, desc: "DEO CORPORAL KAIAK EXTREMO", old: 39.9, new: 35 },
+            { code: 951, desc: "DEO CORPORAL KAIAK URBE", old: 39.9, new: 35 },
+            { code: 958, desc: "DEO CORPORAL KAIAK TRADICIONAL FEMININO", old: 39.9, new: 35 },
+            { code: 962, desc: "MOCHILA BARABARA 3D", old: 79.9, new: 69.9 },
+            { code: 966, desc: "DEO CORPORAL KAIAK TRADICIONAL MASCULINO", old: 39.9, new: 35 },
+            { code: 978, desc: "REFIL HIDRATANTE AMEIXA 400ML", old: 67.9, new: 49.9 },
+            { code: 979, desc: "REFIL HIDRATANTE ORQUIDEA NOIRE 400ML", old: 67.9, new: 49.9 },
+            { code: 995, desc: "DEO CORPORAL KAIAK AVENTURA", old: 39.9, new: 35 },
+            { code: 1032, desc: "ILUMINADOR FACIAL BRILHO E CHOCO COR 01", old: 15, new: 10 },
+            { code: 1033, desc: "ILUMINADOR FACIAL BRILHO E CHOCO COR 02", old: 15, new: 10 },
+            { code: 1034, desc: "ILUMINADOR FACIAL BRILHO E CHOCO COR 03", old: 15, new: 10 },
+            { code: 1038, desc: "CONTORNO FACIAL DIA A DIA MAHAV COR MASCAVO", old: 12, new: 10 },
+            { code: 1039, desc: "CONTORNO FACIAL DIA A DIA MAHAV COR CANELA", old: 12, new: 10 },
+            { code: 1041, desc: "LAPIS DE OLHO COLORIDO", old: 8.9, new: 5 },
+            { code: 1050, desc: "CAIXA DE SOM BIG SOUND PEQUENA KTS-1576", old: 110, new: 70 },
+            { code: 1056, desc: "BASE ADVERSA COR 250", old: 28, new: 18 },
+            { code: 1059, desc: "ILUMINADOR SARAHS BEAUTY", old: 15, new: 10 },
+            { code: 1095, desc: "PORTA JOIAS", old: 19.9, new: 14.9 },
+            { code: 1100, desc: "BRINQUEDO STRASS", old: 59.9, new: 41.9 },
+            { code: 1105, desc: "BRINQUEDO EDUCADOR WORDPAD", old: 68.9, new: 49.9 },
+            { code: 1141, desc: "BOMBA ELETRICA PARA GALAO", old: 29.9, new: 22 },
+            { code: 1153, desc: "SUPORTE MAGNETICO PARA CELULAR LE-052", old: 18, new: 12 },
+            { code: 1155, desc: "SUPORTE MAGNETICO PARA AR", old: 15, new: 10 },
+            { code: 1166, desc: "CAPA PARA FONE DE OUVIDO", old: 18, new: 10 },
+            { code: 1167, desc: "PROTETOR DE CABO", old: 8, new: 6 },
+            { code: 1191, desc: "COPO TERMICO VIRGINIA 1,2L", old: 79.9, new: 69.9 },
+            { code: 1192, desc: "BOLA GRANDE", old: 40, new: 29.9 },
+            { code: 1220, desc: "MALETA DE PINTURABAILE DE MASCARAS 150 PECAS", old: 75, new: 49.9 },
+            { code: 1230, desc: "DEO CORPORAL KAIAK O2 MASCULINO", old: 39.9, new: 35 },
+            { code: 1233, desc: "DESODORANTE ROLLON KAIAK AERO MASCULINO", old: 19.9, new: 35 },
+            { code: 1234, desc: "TRATOR CARRETA AGROWORKS COM ANIMAIS", old: 22, new: 18 },
+            { code: 1241, desc: "MICROFONE DUPLO DINAMICO COM FIO", old: 85, new: 58 },
+            { code: 1246, desc: "CAMERA DE MONITORAMENTO", old: 99.9, new: 82.9 },
+            { code: 1248, desc: "CAMERA WIFI KA-S079", old: 112, new: 78.9 },
+            { code: 1251, desc: "COPO TERMICO SEM ALÇA 900ML", old: 60, new: 49.9 },
+            { code: 1253, desc: "LUMINARIA LAMPIAO LED", old: 72, new: 49.9 },
+            { code: 1262, desc: "KIT CAPILAR BEAUTY CACHOS", old: 45, new: 29.9 },
+            { code: 1275, desc: "LAPIS DE BOCA BOMBOM CHOCO FUN FENZZA", old: 15, new: 10 },
+            { code: 1276, desc: "LAPIS DE BOCA DOLCE CHOCO FUN FENZZA", old: 15, new: 10 },
+            { code: 1289, desc: "MASSAGEADOR PEDRA DE JADE", old: 15, new: 10 },
+            { code: 1298, desc: "BASTAO DE SELFIE PEINING", old: 35, new: 19.9 },
+            { code: 1302, desc: "CORRENTE PARA CELULAR", old: 10, new: 5 },
+            { code: 1322, desc: "GLITTER ULTRA FINO LYRICS", old: 15, new: 10 },
+            { code: 1330, desc: "PINCEL PARA BASE PATINHA", old: 15, new: 10 },
+            { code: 1345, desc: "POTE ECO REAL LOVE", old: 22, new: 12 },
+            { code: 1370, desc: "SERUM FACIAL MELU PÊSSEGO", old: 17.9, new: 15 },
+            { code: 1371, desc: "SERUM FACIAL MELU KIWI", old: 17.9, new: 15 },
+            { code: 1372, desc: "SABONETE FACIAL MELU 100ML - UVA", old: 23.9, new: 19.9 },
+            { code: 1373, desc: "SABONETE FACIAL MELU 100ML", old: 23.9, new: 19.9 },
+            { code: 1374, desc: "SABONETE FACIAL ESFOLIANTE MELU 75G - UVA", old: 25.9, new: 19.9 },
+            { code: 1375, desc: "SABONETE FACIAL ESFOLIANTE MELU 75G", old: 25.9, new: 19.9 },
+            { code: 1424, desc: "GUIA RETRATIL PARA CACHORRO", old: 32, new: 19.9 },
+            { code: 1456, desc: "KIT FOGAOZINHOTATTY CHEF", old: 32, new: 22.9 },
+            { code: 1455, desc: "BOMBEIRO BABY STAR SOFT SILMAR", old: 32, new: 22.9 },
+            { code: 1449, desc: "BEBE CONFORTO ZUCA TOYS", old: 24.9, new: 15 },
+            { code: 1482, desc: "CARRO CONTROLE POLICIA TOYS TOYS", old: 69.9, new: 49.9 },
+            { code: 1483, desc: "CARRO CONTROLE REMOTO TOY STORY", old: 62, new: 49.9 },
+            { code: 1488, desc: "CAIXA DE SOM KAPBOM KA-8005", old: 55, new: 39.9 },
+            { code: 1522, desc: "FLORATTA FLORES SECRETAS", old: 159.9, new: 84.9 },
+            { code: 1553, desc: "JELLY BLUSH COR01", old: 18.9, new: 15 },
+            { code: 1554, desc: "JELLY BLUSH COR02", old: 18.9, new: 15 },
+            { code: 1555, desc: "JELLY BLUSH COR03", old: 18.9, new: 15 },
+            { code: 1564, desc: "PERFUME UNA TRADICIONAL", old: 319, new: 202.9 },
+            { code: 1565, desc: "PERFUME UNA ARTISAN", old: 319, new: 202.9 },
+            { code: 1588, desc: "CORDAO PARA CELULAR BRILHANTE", old: 25, new: 15 },
+            { code: 1589, desc: "CORDAO PARA CELULAR COLORIDO", old: 16, new: 10 },
+            { code: 1618, desc: "BONECO PJMASKS CORUJITA", old: 120, new: 89.9 },
+            { code: 1622, desc: "IMAGEM E AÇÃO 1", old: 120, new: 99.9 },
+            { code: 1623, desc: "IMAGEM E AÇÃO 2", old: 120, new: 99.9 },
+            { code: 1625, desc: "QUARTO DA TATTY", old: 32, new: 19.9 },
+            { code: 1629, desc: "CONHECENDO AS EMOÇÕES MICKEI E SEUS AMIGOS", old: 42, new: 28.9 },
+            { code: 1637, desc: "MAMY COOK SILMAR", old: 125, new: 89.9 },
+            { code: 1639, desc: "CASINHA ENCANTADA PICA PAU", old: 30, new: 19.9 },
+            { code: 1668, desc: "CAMINHAO BETONEIRA CONTROLE REMOTO", old: 108, new: 75.9 },
+            { code: 1678, desc: "POP IT QUICK PUSH", old: 30, new: 19.9 },
+            { code: 1682, desc: "CAMINHAO BASCULANTE COM CONTROLE REMOTO", old: 108, new: 75.9 },
+            { code: 1701, desc: "BLUSH BAKED OLYMPUS", old: 15, new: 10 },
+            { code: 1710, desc: "BATERIA INFANTIL COM BANCO", old: 135, new: 92.9 },
+            { code: 1720, desc: "BOLA DE FUTEBOL FLUTUANTE", old: 62, new: 42.9 },
+            { code: 1741, desc: "BONECA NICINHA PAPINHA", old: 38, new: 29.9 },
+            { code: 1757, desc: "BARRACA INFANTIL HOMEM ARANHA", old: 150, new: 99.9 },
+            { code: 1758, desc: "BONECA FASHION VETERINARIA", old: 46, new: 35 },
+            { code: 1763, desc: "CONTROLE JOGO PARA PC", old: 40, new: 12 },
+            { code: 1766, desc: "CARREGADOR TIPO C AL-9006-TY", old: 18, new: 10 },
+            { code: 1785, desc: "PUF ICE CREAM", old: 72, new: 49.9 },
+            { code: 1786, desc: "BARRACA 3 EM 1 CORRIDA DIVERTIDA", old: 229.9, new: 182.9 },
+            { code: 1787, desc: "PATINS DM TOYS", old: 250, new: 219.9 },
+            { code: 1788, desc: "BATOM BARBIE COR 1", old: 10, new: 5 },
+            { code: 1789, desc: "BATOM BARBIE COR 2", old: 10, new: 5 },
+            { code: 1790, desc: "BATOM BARBIE COR 3", old: 10, new: 5 },
+            { code: 1791, desc: "BATOM BARBIE COR 4", old: 10, new: 5 },
+            { code: 1792, desc: "BATOM BARBIE COR 5", old: 10, new: 5 },
+            { code: 1793, desc: "BATOM BARBIE COR 6", old: 10, new: 5 },
+            { code: 1794, desc: "BATOM BARBIE COR 7", old: 10, new: 5 },
+            { code: 1795, desc: "BATOM BARBIE COR 8", old: 10, new: 5 },
+            { code: 1796, desc: "BATOM BARBIE COR 9", old: 10, new: 5 },
+            { code: 1797, desc: "BATOM BARBIE COR 10", old: 10, new: 5 },
+            { code: 1848, desc: "EGEO DOLCE", old: 154.9, new: 124.9 },
+            { code: 1882, desc: "BANHEIRA INFLAVEL 80L MOR", old: 62, new: 42.9 },
+            { code: 1891, desc: "BANHEIRA TROPICAL MOR", old: 199.9, new: 172 },
+            { code: 1898, desc: "HIDRATANTE AMEIXA 400ML", old: 86.9, new: 68.9 },
+            { code: 1998, desc: "PERFUME PORTIOLLI GOLD", old: 149.9, new: 99.9 },
+            { code: 1997, desc: "PERFUME KAIAK TRADICIONAL FEMININO", old: 139.9, new: 105 },
+            { code: 2060, desc: "MOUSSE DE LIMPESA FACIL BEAUTYLOO UVA", old: 20, new: 15 },
+            { code: 2048, desc: "TIARA NUVEM COLORS VIVAI", old: 18, new: 10 },
+            { code: 2054, desc: "JELLY TINT E BLUSH - SARAH'S BEAUTY", old: 15, new: 10 },
+            { code: 2069, desc: "BATOM CHOCO FUN FENZZA", old: 10, new: 8 },
+            { code: 2070, desc: "GLOSS CHOCO FUN FENZZA", old: 18, new: 12 },
+            { code: 2086, desc: "BOTI BABY LUA", old: 89.9, new: 54.9 },
+            { code: 2085, desc: "LINDA TRADICIONAL", old: 189.9, new: 174.9 },
+            { code: 2090, desc: "PORTINARI ABSOLUTO", old: 189.9, new: 159.9 },
+            { code: 2131, desc: "LILY GARDENIA EDP 75ML", old: 299.9, new: 269.9 },
+            { code: 2133, desc: "HIDRATANTE DELEITE 400ML", old: 72.9, new: 64.9 },
+            { code: 2134, desc: "LINDA IRRESISTIVEL", old: 189.9, new: 139.9 },
+            { code: 2157, desc: "KIT DE BRINCOS DAFU", old: 18, new: 12 },
+            { code: 2176, desc: "KIT SOQUETE 40 EM 1", old: 53, new: 35.9 },
+            { code: 2181, desc: "FITA LED 10M COLORIDA", old: 49.9, new: 29.9 },
+            { code: 2183, desc: "BERMUDA BATMAN", old: 25, new: 15 },
+            { code: 2203, desc: "CESTO ORGANIZADOR PIQUENIQUE DAS PRINCESAS", old: 79.9, new: 49.9 },
+            { code: 2204, desc: "CESTO ORGANIZADOR BELINDA", old: 79.9, new: 49.9 },
+            { code: 2212, desc: "MACACO DIVERTIDO", old: 159.9, new: 85.9 },
+            { code: 2219, desc: "PATINS DM RADICAL MENINA", old: 250, new: 229.9 },
+            { code: 2220, desc: "PATINETE BELINDA", old: 199.9, new: 164.9 },
+            { code: 2222, desc: "PATINETE PATRULHA DA JUSTICA DOBRAVEL", old: 199.9, new: 164.9 },
+            { code: 2226, desc: "BONE INFANTIL PERSONAGENS ESTAMPA SIMPLES", old: 19.9, new: 12 },
+            { code: 2228, desc: "BONE INFANTIL BORDADO", old: 28, new: 18 },
+            { code: 2232, desc: "BONE DRI-FIT", old: 29.9, new: 19.9 },
+            { code: 2233, desc: "BONE ADULTO FÉ", old: 29.9, new: 19.9 },
+            { code: 2235, desc: "BONE ADULTO", old: 29.9, new: 19.9 },
+            { code: 2253, desc: "PELUCIA SAPO", old: 75, new: 59.9 },
+            { code: 2254, desc: "PELUCIA GIRAFA", old: 75, new: 59.9 },
+            { code: 2261, desc: "PA CARREGADEIRA MINI TRUCK", old: 35, new: 25.9 },
+            { code: 2286, desc: "TAMBOR DIVERTIDO TOYKING", old: 78, new: 54.9 },
+            { code: 2287, desc: "JOGO DA FORCA NIG BRINQUEDOS", old: 74, new: 52 },
+            { code: 2296, desc: "PALHAÇO MALUCO", old: 82, new: 57.9 },
+            { code: 2304, desc: "BONECA NICINHA BOLHA DE SABAO", old: 38, new: 29.9 },
+            { code: 2305, desc: "BONECA NICINHA MINI CHEF", old: 38, new: 29.9 },
+            { code: 2306, desc: "BONECA HANNAH SUQUINHO", old: 82, new: 59.9 },
+            { code: 2307, desc: "CARRO DUO RACE CONTRO REMOTO", old: 48, new: 29.9 },
+            { code: 2308, desc: "BONECA GORDUKINHA", old: 82, new: 59.9 },
+            { code: 2314, desc: "BONECA HOLLY MEDICA", old: 59.9, new: 42 },
+            { code: 2316, desc: "BONECA IVY MAE E FILHA", old: 76, new: 54.9 },
+            { code: 2317, desc: "BONECA MENINAS BRASILEIRAS", old: 119.9, new: 84.9 },
+            { code: 2321, desc: "NOVO BEBE PASSEIO MUSICAL", old: 134, new: 94.9 },
+            { code: 2329, desc: "BANHO DIVERTIDO ANIMAIS", old: 72, new: 49.9 },
+            { code: 2338, desc: "GIZ MAGICO", old: 22, new: 15 },
+            { code: 2340, desc: "CAIXA DE SOM ALTOMEX AL-3639", old: 189.9, new: 129.9 },
+            { code: 2354, desc: "CAIXA DE SOM ALTOMEX AL-5301", old: 55, new: 39.9 },
+            { code: 2358, desc: "KIT COLAR E BRINCO PINGO", old: 18, new: 15 },
+            { code: 2396, desc: "HIDRATANTE EUDORA BAUNILHA", old: 52.9, new: 39.9 },
+            { code: 2395, desc: "LEAVE-IN SIAGE LISO INTENSO", old: 49.9, new: 39.9 },
+            { code: 2432, desc: "CAIXA DE SOM CAERUS COM LED CRS-RD1354", old: 79.9, new: 49.9 },
+            { code: 2435, desc: "FONE OUVIDO HEADPHONES", old: 25, new: 18 },
+            { code: 2440, desc: "CONTROLE PS3 GM04", old: 39.9, new: 19.9 },
+            { code: 2441, desc: "CONTROLE PS2 GM03", old: 29.9, new: 15 },
+            { code: 2447, desc: "MOCHILA VKG", old: 140, new: 100 },
+            { code: 2448, desc: "MOCHILA INFANTIL LEAO/ELEFANTE/MACACO", old: 50, new: 35 },
+            { code: 2449, desc: "MOCHILA LOVEKING", old: 140, new: 100 },
+            { code: 2547, desc: "GARRAFA TERMICA INFANTIL ASTRONALTA", old: 70, new: 49.9 },
+            { code: 2549, desc: "GARRAFA TERMICA THE STAY CHILL PERSONALI 500ML", old: 50, new: 39.9 },
+            { code: 2591, desc: "PERFUME COFFEE WOMAN ADDICTIVE", old: 209.9, new: 149.9 },
+            { code: 2593, desc: "PERFUME QUASAR NEXT INFANTIL", old: 92.9, new: 82 },
+            { code: 2594, desc: "SHOWER GEL 2 EM 1 QUASAR NEXT INFANTIL", old: 42.9, new: 37.9 },
+            { code: 2597, desc: "REFIL HIDRATANTE LOVE LILY", old: 99.9, new: 72 },
+            { code: 2704, desc: "SOMBRA LIQUIDA LUA E NEVE", old: 12, new: 10 },
+            { code: 2757, desc: "KIT PINCEIS PARA MAQUIAGEM SABRINA SATO SP122", old: 44.9, new: 37.9 },
+            { code: 2758, desc: "KIT PINCEIS PARA MAQUIAGEM SABRINA SATO SP119", old: 73.9, new: 62.9 },
+            { code: 2759, desc: "KIT PINCEIS PARA MAQUIAGEM LOONEY TUNES", old: 81.9, new: 69.9 },
+            { code: 2762, desc: "KIT ESPONJA LOLA BUNNY 8UND", old: 15.9, new: 12 },
+            { code: 2763, desc: "GLOSS SUPER PODERES PUDIM DE CARAMELO", old: 12, new: 10 },
+            { code: 2770, desc: "CURVEX TERMICO", old: 19.9, new: 15 },
+            { code: 2895, desc: "MINI LIQUIDIFICADOR", old: 39.9, new: 25 },
+            { code: 2949, desc: "BOLSA TERMICA BIXINHOS", old: 19.9, new: 15 },
+            { code: 3059, desc: "CAIXA DE SOM ALTOMEX A-76", old: 150, new: 100 },
+            { code: 3214, desc: "GEL BEIJAVEL DAPOP", old: 22.9, new: 15 },
+            { code: 3312, desc: "HIDRATANTE EUDORA NINA SECRETS 200ML", old: 49.9, new: 26.9 },
+            { code: 3327, desc: "HENNA PARA LABIOS COR ROSA", old: 32.9, new: 19.9 },
+            { code: 3328, desc: "HENNA PARA LABIOS COR VERMELHO", old: 32.9, new: 19.9 },
+            { code: 3338, desc: "GEL BEIJAVEL CEREJA COM CHANTILY", old: 19.9, new: 15 },
+            { code: 3350, desc: "BODY SPLASH JQT SABRINA SATO", old: 49.9, new: 42.9 },
+            { code: 3408, desc: "FONE DE OUVIDO SEM FIO I7S MACARON", old: 40, new: 29.9 },
+            { code: 3409, desc: "RING LIGHT 6 TRIPÉ OASIS", old: 35, new: 19.9 },
+            { code: 3428, desc: "SOMBRINHA DE BOLSA", old: 25, new: 18 },
+            { code: 3429, desc: "CACHORRINHO FOFO COM OCULOS", old: 38, new: 19.9 },
+            { code: 3431, desc: "CAIXA DE SOM ALTOMEX AL-1183", old: 55, new: 39.9 },
+            { code: 3452, desc: "LIVRO DE COLORIR BOBBIE GOODS CAPA DURA", old: 20, new: 12.9 },
+            { code: 3461, desc: "PERFUME EUDORA H MARINE", old: 109.9, new: 69.9 },
+            { code: 3460, desc: "BODY SPLASH NUVEM DE ALEGRIA", old: 89.9, new: 74.9 },
+            { code: 3465, desc: "GARRAFA CAFE STANLEY", old: 89.9, new: 59.9 },
+            { code: 3484, desc: "PERFUME UNA BLUSH", old: 319, new: 229.9 },
+            { code: 3574, desc: "CANECA STANLEY", old: 49.9, new: 39.9 },
+            { code: 3648, desc: "TORRE MALUCA", old: 37, new: 25 },
+            { code: 3654, desc: "KIT BADMINTON 5 PECAS", old: 59.9, new: 42.9 },
+            { code: 3657, desc: "COOKTOP ZUCA TOYS PRINCESS", old: 39.9, new: 29.9 },
+            { code: 3661, desc: "KARAOKE INFANTIL FROZEN", old: 92, new: 79.9 },
+            { code: 3699, desc: "CAMISA SELECAO BRASILEIRA", old: 35, new: 29.9 },
+            { code: 3708, desc: "CAVALINHO TIMES PELUCIA", old: 39.9, new: 29.9 },
+            { code: 3723, desc: "PULSEIRA DE PELUCIA PERSONAGENS", old: 35, new: 25 },
+            { code: 3726, desc: "JODO DA VELHA", old: 49.9, new: 35.9 },
+            { code: 3727, desc: "BONECA DE PANO SAPEKINHA", old: 79.9, new: 58 },
+            { code: 3815, desc: "CAMISA SELECAO BRASILEIRA", old: 35, new: 29.9 },
+            { code: 3850, desc: "ARVORE DE NATAL 1,20MTS VERDE", old: 60, new: 49.9 },
+            { code: 2266, desc: "JUMP BALL PRINCESAS", old: 149.9, new: 99.9 },
+            { code: 2039, desc: "MOUSSE DE LIMPESA FACIL BEAUTYLOO TUTTI FRUTTI", old: 20, new: 15 }
+        ];
+
+        const container = document.getElementById('catalog');
+        const searchInput = document.getElementById('searchInput');
+
+        function formatCurrency(value) {
+            return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
+        }
+
+        function renderProducts(filterText = "") {
+            container.innerHTML = "";
+            
+            const filtered = products.filter(p => 
+                p.desc.toLowerCase().includes(filterText.toLowerCase()) || 
+                p.code.toString().includes(filterText)
+            );
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<p style="text-align:center; grid-column: 1/-1; padding: 40px; color: #888;">Nenhum produto encontrado.</p>`;
+                return;
+            }
+
+            filtered.forEach(product => {
+                let discount = 0;
+                if(product.old > product.new) {
+                    discount = Math.round(((product.old - product.new) / product.old) * 100);
+                }
+
+                // Cria o link do produto baseado na URL atual da página
+                // OBS: Funciona melhor quando o site está hospedado (Netlify/GitHub)
+                const currentUrl = window.location.href.split('#')[0]; // Pega a URL limpa
+                const productLink = `${currentUrl}#prod-${product.code}`;
+
+                // Mensagem formatada para o WhatsApp
+                const message = `Olá! Tenho interesse no item (Cód ${product.code}): *"${product.desc}"* por *${formatCurrency(product.new)}*. \n\nLink do produto: ${productLink}`;
+                const encodedMessage = encodeURIComponent(message);
+                const waLink = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+
+                const card = document.createElement('a');
+                card.className = 'product-card';
+                card.id = `prod-${product.code}`; // ID para ancoragem
+                card.href = waLink;
+                card.target = "_blank";
+                
+                card.innerHTML = `
+                    ${discount > 0 ? `<div class="discount-pill">${discount}% OFF</div>` : ''}
+                    
+                    <span class="product-code">Cód. ${product.code}</span>
+                    <h2 class="product-title">${product.desc}</h2>
+                    
+                    <div class="price-wrapper">
+                        <span class="old-price">De: ${formatCurrency(product.old)}</span>
+                        <div style="display:flex; align-items:baseline;">
+                            <span class="new-price-label">Por:</span>
+                            <span class="new-price">${formatCurrency(product.new)}</span>
+                        </div>
+                    </div>
+
+                    <div class="cta-button">
+                        <span>Comprar</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        renderProducts();
+
+        searchInput.addEventListener('input', (e) => {
+            renderProducts(e.target.value);
+        });
+
+    </script>
+</body>
+</html>
